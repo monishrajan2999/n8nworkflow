@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Appointment</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f9; color: #1f2937; }
+    header { background: #2563eb; color: #fff; padding: 24px 16px; text-align: center; }
+    header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); overflow: hidden; }
+    iframe { display: block; width: 100%; height: 820px; border: 0; }
+    .err { display: none; padding: 16px; background: #fef2f2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Book an Appointment</h1>
+    <p>Pick a time that works for you.</p>
+  </header>
+  <main>
+    <div class="card">
+      <div class="err" id="err">
+        Booking form could not load. Set <code>N8N_FORM_URL</code> in this file to your n8n Production form URL and make sure the workflow is active.
+      </div>
+      <iframe id="frame" title="Appointment booking form"></iframe>
+    </div>
+  </main>
+  <script>
+    // Set to your n8n Production URL (workflow must be Active), e.g.
+    // https://your-n8n.example.com/form/book-appointment
+    const N8N_FORM_URL = "https://YOUR-N8N-HOST/form/book-appointment";
+
+    const frame = document.getElementById("frame");
+    if (N8N_FORM_URL.includes("YOUR-N8N-HOST")) {
+      document.getElementById("err").style.display = "block";
+    } else {
+      frame.src = N8N_FORM_URL;
+    }
+  </script>
+</body>
+</html>
