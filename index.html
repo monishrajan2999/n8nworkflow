@@ -3,25 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book an Appointment</title>
+  <title>Services</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-           font-family: system-ui, sans-serif; background: #f3f5f9; color: #1f2937; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; background: #f3f5f9; color: #1f2937; }
+    header { text-align: center; padding: 40px 16px 16px; }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 0; color: #4b5563; }
+    .grid { max-width: 900px; margin: 24px auto 48px; padding: 0 16px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
     .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08);
-            padding: 40px 32px; max-width: 420px; text-align: center; }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    p { margin: 0 0 24px; color: #4b5563; }
-    a.btn { display: inline-block; background: #2563eb; color: #fff; text-decoration: none;
-            padding: 14px 28px; border-radius: 8px; font-weight: 600; }
+            padding: 28px 24px; display: flex; flex-direction: column; }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0 0 20px; color: #4b5563; flex: 1; }
+    a.btn { align-self: flex-start; background: #2563eb; color: #fff; text-decoration: none;
+            padding: 12px 24px; border-radius: 8px; font-weight: 600; }
     a.btn:hover { background: #1d4ed8; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Book an Appointment</h1>
-    <p>Choose a date and time that works for you. Takes about a minute.</p>
-    <a class="btn" href="https://hosdomain.app.n8n.cloud/form/book-appointment" target="_blank" rel="noopener">Book Now</a>
-  </div>
+  <header>
+    <h1>Services</h1>
+    <p>Choose a service to get started.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <script>
+    // Production form URLs (workflow must be Active). n8n Cloud blocks iframes, so we link out.
+    const BASE = "https://hosdomain.app.n8n.cloud/form/";
+    const SERVICES = [
+      { title: "Book an Appointment", desc: "Pick a date and time slot.", path: "book-appointment", cta: "Book Now" },
+      { title: "Blood Donor Registration", desc: "Register as a donor and get matched to requests.", path: "blood-donor-registration", cta: "Register" },
+      { title: "Child Vaccination", desc: "Register your child and receive vaccination reminders.", path: "child-vaccination-registration", cta: "Register" },
+      { title: "Visitor Pass Request", desc: "Request a visitor pass and check visiting hours.", path: "visitor-pass-request", cta: "Request Pass" }
+    ];
+    const grid = document.getElementById("grid");
+    for (const s of SERVICES) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = "<h2></h2><p></p><a class='btn' target='_blank' rel='noopener'></a>";
+      card.querySelector("h2").textContent = s.title;
+      card.querySelector("p").textContent = s.desc;
+      const a = card.querySelector("a");
+      a.textContent = s.cta;
+      a.href = BASE + s.path;
+      grid.appendChild(card);
+    }
+  </script>
 </body>
 </html>
